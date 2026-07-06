@@ -93,7 +93,7 @@ La operación se completó correctamente.
 2. Busca **"Ubuntu"** (o variantes como `Ubuntu 22.04 LTS`, `Ubuntu 24.04 LTS`)
 3. Click en **Obtener / Instalar**
 4. Al abrir por primera vez, pedirá crear:
-   - **Usuario UNIX** (ej. `gerardo`)
+   - **Usuario UNIX** (el que tú quieras, ej. `miusuario`)
    - **Contraseña UNIX** (no se muestra al escribir, es normal)
 
 ### Opción B — Desde línea de comandos
@@ -158,6 +158,15 @@ sudo apt install -y git curl wget build-essential python3 python3-pip
 
 ### `WSL_E_WSL_OPTIONAL_COMPONENT_REQUIRED`
 Los componentes están habilitados pero falta reiniciar. `Restart-Computer` y vuelve a probar.
+
+### "Ubuntu ya está instalado" pero WSL2 sigue sin funcionar
+Algunos equipos traen Ubuntu preinstalado (o quedó de un intento anterior) mucho antes de
+que WSL2 esté realmente activo. Verlo en `Get-AppxPackage *ubuntu*` **no** significa que
+puedas usarlo ya: si los componentes `Microsoft-Windows-Subsystem-Linux` y
+`VirtualMachinePlatform` se acaban de habilitar (Paso 1) pero **no has reiniciado** (Paso 2),
+Ubuntu seguirá fallando al abrir aunque el paquete esté ahí. Antes de volver a descargar
+nada, confirma con `Get-WindowsOptionalFeature` que ambos digan `Enabled` y reinicia — evita
+volver a bajar el `.appx` (~1 GB) y el kernel MSI si ya los tienes.
 
 ### `WslRegisterDistribution failed with error: 0x80370102`
 La virtualización no está habilitada en la BIOS. Reinicia, entra a BIOS/UEFI y activa:
