@@ -1,0 +1,15 @@
+# Binarios descargados (no se suben al repo)
+*.appx
+*.msi
+*.appxbundle
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
