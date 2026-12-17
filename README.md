@@ -209,6 +209,17 @@ wsl --set-version Ubuntu 1   # bajar a WSL1
 
 ---
 
+## Abrir la terminal de IA después del reinicio
+
+Ejecuta `.\continuar-instalacion.ps1` desde la cuenta de Windows que usará Ubuntu. Detecta la distribución registrada, comprueba WSL2 y el usuario predeterminado, instala Google Antigravity si hace falta y abre `agy`. Inicia sesión con tu propia cuenta. Si Windows acaba de instalar Ubuntu, abre la distribución desde Inicio para crear el usuario y repite el comando.
+
+Con varias distribuciones puedes elegir una y comprobarla sin instalar software:
+
+```powershell
+.\continuar-instalacion.ps1 -Distro Ubuntu-24.04 -SoloVerificar
+.\continuar-instalacion.ps1 -ArgumentosAgy @('--version')
+```
+
 ## Bonus — Easter egg de Python: `antigravity`
 
 Python incluye un módulo oculto que abre el cómic [xkcd #353](https://xkcd.com/353/) en el navegador.
